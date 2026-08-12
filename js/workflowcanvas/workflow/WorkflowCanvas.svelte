@@ -144,6 +144,7 @@
 			!oauthHintShown &&
 			auth.isHFSpace &&
 			auth.writeAccessKnown &&
+			auth.oauthAvailableKnown &&
 			!auth.canWrite &&
 			!auth.oauthAvailable
 		) {
