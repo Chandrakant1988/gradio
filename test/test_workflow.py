@@ -740,3 +740,29 @@ class TestChatImageUrl:
         outside.write_bytes(b"must-not-be-read")
 
         assert _chat_image_url({"path": str(outside)}) == str(outside)
+
+
+class TestCallSpaceFileArgs:
+    def test_sends_files_the_app_owns(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("GRADIO_TEMP_DIR", str(tmp_path / "cache"))
+        owned = _save_tmp(b"operator-output", "png")["path"]
+        client = MagicMock()
+        client.predict.return_value = "ok"
+
+        with patch("gradio.workflow.Client", return_value=client):
+            call_space(["o/r", "/run", json.dumps([{"path": owned}])])
+
+        assert client.predict.call_args.args[0]["path"] == owned
+
+    def test_does_not_send_files_the_app_does_not_own(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("GRADIO_TEMP_DIR", str(tmp_path / "cache"))
+        (tmp_path / "cache").mkdir()
+        outside = tmp_path / "private.pem"
+        outside.write_text("must-not-be-uploaded")
+        client = MagicMock()
+        client.predict.return_value = "ok"
+
+        with patch("gradio.workflow.Client", return_value=client):
+            call_space(["o/r", "/run", json.dumps([{"path": str(outside)}, "keep"])])
+
+        assert client.predict.call_args.args[0] is None
