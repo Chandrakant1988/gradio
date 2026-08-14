@@ -1,5 +1,11 @@
 # @gradio/workflowcanvas
 
+## 0.9.0
+
+### Features
+
+- [#13753](https://github.com/gradio-app/gradio/pull/13753) [`b7ed7cf`](https://github.com/gradio-app/gradio/commit/b7ed7cf7e86382532d88c345118c12f72a31a377) - workflow: fix checkbox visibility.  Thanks @hannahblair!
+
 ## 0.8.1
 
 ### Features
